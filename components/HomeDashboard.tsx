@@ -189,6 +189,18 @@ export default function HomeDashboard() {
         <div className={styles.greeting}><p>{greeting},</p><h1>{name}</h1></div>
         <div className={styles.headerActions}><div className="lg:hidden"><NotificationsBell minimal /></div><Link href="/mealplan" aria-label="Calendário de refeições"><CalendarDays size={25} strokeWidth={1.5}/></Link></div>
       </header>
+      <Link href={latestPlan ? "/mealplan" : "/profile"} className={styles.insight} aria-label={"SmartPlate Insight: " + aiTip + ". " + (latestPlan ? "Ver plano alimentar" : "Completar perfil")}>
+        <span className={styles.insightIcon} aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+            <path d="M23.7 2.8C11.8 2.8 3 11.5 3 23.5c0 10.9 8 18.2 19.4 21.6 5.3 1.6 10.2-1.2 15-6.4 5-5.5 7.6-10.5 7.6-16.6C45 10.6 35.7 2.8 23.7 2.8ZM23.8 14c6.4 0 10.5 4 10.5 9.5 0 4.3-2.9 8.4-6.2 11.1-2.2 1.8-4 2.3-6.1 1.2-4.7-2.4-8.1-6.5-8.1-12.1 0-5.5 4.1-9.7 9.9-9.7Z" fill="currentColor" fillRule="evenodd"/>
+          </svg>
+        </span>
+        <div className={styles.insightContent}>
+          <h2>SmartPlate Insight <Sparkles size={13} strokeWidth={1.6} aria-hidden="true"/></h2>
+          <p>{aiTip}</p>
+        </div>
+        <ChevronRight className={styles.insightArrow} size={20} strokeWidth={1.5} aria-hidden="true"/>
+      </Link>
       <WeightRuler current={numeric(physicalData?.currentWeight)} start={numeric(physicalData?.startWeight)} target={numeric(physicalData?.targetWeight)} />
       <div className={styles.twoCards}>
         <NutritionCard label="Consumido hoje" value={todayPlan ? todayCalories : undefined} target={numeric(calorieTarget)} unit="kcal" kind="calories" subtitle={calorieTarget ? "de "+fmt(calorieTarget)+" kcal planejadas" : "Sem meta definida"}/>
@@ -303,11 +315,7 @@ export default function HomeDashboard() {
           </div>
 
 
-        <section className={styles.card}>
-          <div className={styles.sectionHead}><h2>Dica da IA</h2><Sparkles size={19} strokeWidth={1.5}/></div>
-          <p className={styles.muted}>{aiTip}</p>
-          <Link href={latestPlan?"/mealplan":"/profile"} className={styles.textLink}>{latestPlan?"Ver plano semanal":"Completar perfil"} <ChevronRight size={15}/></Link>
-        </section>
+
         <section className={styles.card}>
           <div className={styles.sectionHead}><h2>Não sei cozinhar</h2><ChefHat size={20} strokeWidth={1.5}/></div>
           <p className={styles.muted}>Consulte os ingredientes e o modo de preparo das suas refeições.</p>
