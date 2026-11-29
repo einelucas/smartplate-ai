@@ -741,6 +741,7 @@ export default function MealPlanDashboard() {
 
       {shareMealTarget && (
         <ShareMealModal
+          figmaMobile
           mealName={shareMealTarget.name}
           calories={shareMealTarget.calories}
           protein={shareMealTarget.proteina}
