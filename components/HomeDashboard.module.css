@@ -88,7 +88,7 @@
 
 /* Compact editorial insight, inspired by the reference's soft yellow/teal wash. */
 .insight {
-  display:flex;align-items:center;gap:16px;min-width:0;
+  display:flex;align-items:center;gap:16px;min-width:0;overflow:hidden;
   padding:17px 16px;border-radius:24px;color:#182725;
   background:
     radial-gradient(ellipse at 4% 94%,#edf0b5b8 0%,transparent 62%),
@@ -96,12 +96,12 @@
     linear-gradient(110deg,#f1eee1 4%,#e4e9e3 45%,#c2d6d7 100%);
   text-decoration:none;
 }
-.insightIcon {display:grid;place-items:center;flex-shrink:0;width:78px;height:96px}
-.insightMilo {display:block;width:100%;height:100%;object-fit:contain}
+.insightIcon {position:relative;display:block;flex:0 0 auto;align-self:center;width:68px;height:80px;min-width:0;min-height:0;overflow:hidden}
+.insightMilo {position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
 .insightContent {flex:1;min-width:0}
 .insightContent h2 {display:flex;align-items:center;gap:5px;font-weight:600;font-size:12px;letter-spacing:.15px;color:#526e70;margin:0 0 5px}
 .insightContent p {font-size:16px;line-height:1.4;font-weight:400;letter-spacing:-.22px;margin:0;overflow-wrap:anywhere}
 .insightArrow {flex-shrink:0;color:#243b3b}
 .insight:hover {filter:saturate(1.07)}
-@media(max-width:380px){.insight{padding:15px 12px;gap:12px}.insightIcon{width:60px;height:80px}.insightContent p{font-size:14px}.insightContent h2{font-size:11px}}
-@media(min-width:640px){.insight{padding:20px 23px;gap:20px}.insightIcon{width:92px;height:110px}.insightContent p{font-size:17px}}
+@media(max-width:380px){.insight{padding:15px 12px;gap:12px}.insightIcon{width:56px;height:68px}.insightContent p{font-size:14px}.insightContent h2{font-size:11px}}
+@media(min-width:640px){.insight{padding:20px 23px;gap:20px}.insightIcon{width:80px;height:92px}.insightContent p{font-size:17px}}
