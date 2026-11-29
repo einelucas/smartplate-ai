@@ -47,6 +47,7 @@ interface DailyMeal {
   carboidratos?: number;
   gordura?: number;
   ingredientes?: string[];
+  modo_preparo?: string | string[];
   completed?: boolean;
   is_favorite?: boolean;
 }
