@@ -56,6 +56,7 @@ test("all story types retain the brand themes and Milo",()=>{
    for(const kind of ["weight","week","achievement"] as const){
      const svg=buildStorySvg({...base,theme:theme.id,kind,week:{start:"2026-11-22",end:"2026-11-28",activeDays:6,mealCount:10,waterMl:9000,waterGoalDays:4},achievement:{title:"Constância",description:"Registros",unlockedAt:null}});
      assert.match(svg,/aria-label="Milo"/);
+     assert.match(svg,/href="data:image\/webp;base64,UklGR/);
      assert.match(svg,/font-family="sans-serif"/);
      assert.ok(!svg.includes("Manrope"));
    }

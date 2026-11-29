@@ -115,7 +115,7 @@ export function buildStorySvg(input: StoryInput) {
       content+=rect(104,gy+27,right-104,19,9,outline)+rect(104,gy+27,(right-104)*progress/100,19,9,accent);
       if(input.showWeight&&validWeight(input.targetWeight))content+=t(104,gy+87,"Meta: "+number(input.targetWeight)+" kg",29,muted);
     }
-    if(celebration)content+=storyMilo("wave",742,1350,282);
+    if(celebration)content+=storyMilo("weight",742,1350,282);
   }else if(input.kind==="week"&&input.week){
     const w=input.week;
     content+=label("RESUMO SEMANAL")+title("Minha semana")+t(104,545,shortDate(w.start)+" — "+shortDate(w.end),35,muted,600);
