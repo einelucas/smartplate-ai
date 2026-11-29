@@ -18,6 +18,7 @@ export default function ShareMealModal({
   fat,
   ingredients,
   onClose,
+  figmaMobile = false,
 }: {
   mealName: string;
   calories?: number;
@@ -26,8 +27,9 @@ export default function ShareMealModal({
   fat?: number;
   ingredients?: string[];
   onClose: () => void;
+  figmaMobile?: boolean;
 }) {
-  const [showMacros, setShowMacros] = useState(false);
+  const [showMacros, setShowMacros] = useState(figmaMobile);
   const openComposer = useOpenPostComposer();
 
   const submit = () => {
@@ -36,6 +38,40 @@ export default function ShareMealModal({
     });
     onClose();
   };
+
+  if (figmaMobile) {
+    return (
+      <AnimatePresence>
+        <motion.div
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[65] overflow-y-auto bg-[#f1f7fa] p-4"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}
+            onClick={(event) => event.stopPropagation()}
+            className="mx-auto w-full max-w-[540px] space-y-4"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-[26px] font-semibold leading-tight tracking-[-0.04em] text-[#191a18]">Compartilhar refeição</h2>
+              <button type="button" onClick={onClose} aria-label="Fechar" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e8f3f8] text-[#26566c]">
+                <X size={19} />
+              </button>
+            </div>
+            <div className="space-y-3 rounded-[24px] bg-white p-4">
+              <h3 className="break-words text-[18px] font-semibold leading-tight text-[#191a18]">{mealName}</h3>
+              {!!ingredients?.length && <p className="text-[14px] text-[#596568]">Os ingredientes vão junto na publicação.</p>}
+              <label className="flex cursor-pointer items-center gap-3 text-[15px] text-[#37474c]">
+                <input type="checkbox" className="h-4 w-4 accent-[#266648]" checked={showMacros} onChange={(event) => setShowMacros(event.target.checked)} />
+                Mostrar calorias e macros
+              </label>
+              <button type="button" onClick={submit} className="h-11 w-full rounded-full bg-[#242723] text-[14px] font-semibold text-white">Continuar</button>
+            </div>
+          </motion.div>
+        </motion.div>
+      </AnimatePresence>
+    );
+  }
 
   return (
     <AnimatePresence>

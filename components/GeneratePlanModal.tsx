@@ -160,7 +160,7 @@ export default function GeneratePlanModal({ isOpen, onClose, onSubmit, isPending
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-[#f1f7fa] p-0 sm:items-center sm:bg-black/50 sm:p-4 sm:backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -168,27 +168,27 @@ export default function GeneratePlanModal({ isOpen, onClose, onSubmit, isPending
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.9, y: 20 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto"
+            className="w-full min-h-full max-w-xl bg-[#f1f7fa] px-4 py-4 sm:min-h-0 sm:max-h-[90vh] sm:overflow-y-auto sm:rounded-[24px] sm:bg-white sm:p-0"
           >
-            <div className="p-6 border-b border-slate-100 flex justify-between items-center sticky top-0 bg-white z-10">
-              <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
-                <Sparkles size={20} className="text-[#007BFF]" />
-                Gerar Novo Plano
+            <div className="mb-4 flex items-center justify-between gap-3 bg-[#f1f7fa] sm:sticky sm:top-0 sm:z-10 sm:mb-0 sm:border-b sm:border-slate-100 sm:bg-white sm:p-6">
+              <h2 className="text-[26px] font-semibold tracking-[-0.045em] text-[#191a18] flex flex-col items-start gap-1">
+                Gerar novo plano
+                <span className="text-[14px] font-normal tracking-normal text-[#596568]">Revise as preferências do seu plano alimentar.</span>
               </h2>
-              <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
+              <button onClick={onClose} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e8f3f8] text-[#26566c] transition-colors hover:bg-[#ddeef5]">
                 <X size={20} className="text-slate-400" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="p-6 space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-3 rounded-[24px] bg-white p-4 sm:space-y-6 sm:rounded-none sm:p-6">
               {/* Dieta e objetivo */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Tipo de Dieta</label>
+                  <label className="mb-[5px] block text-[13px] font-semibold text-[#191a18]">Tipo de Dieta</label>
                   <select
                     value={form.dietType}
                     onChange={(e) => setForm({ ...form, dietType: e.target.value })}
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                    className="h-11 w-full rounded-[12px] border-0 bg-[#e8f3f8] px-3 text-[15px] text-[#37474c] focus:outline-none focus:ring-2 focus:ring-[#26566c]"
                     required
                   >
                     <option value="">Selecione</option>
@@ -200,11 +200,11 @@ export default function GeneratePlanModal({ isOpen, onClose, onSubmit, isPending
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Objetivo</label>
+                  <label className="mb-[5px] block text-[13px] font-semibold text-[#191a18]">Objetivo</label>
                   <select
                     value={form.dietGoal}
                     onChange={(e) => setForm({ ...form, dietGoal: e.target.value })}
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                    className="h-11 w-full rounded-[12px] border-0 bg-[#e8f3f8] px-3 text-[15px] text-[#37474c] focus:outline-none focus:ring-2 focus:ring-[#26566c]"
                   >
                     {dietGoals.map((g) => (
                       <option key={g.value} value={g.value}>
@@ -215,9 +215,9 @@ export default function GeneratePlanModal({ isOpen, onClose, onSubmit, isPending
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Calorias Diárias</label>
+                  <label className="mb-[5px] block text-[13px] font-semibold text-[#191a18]">Calorias Diárias</label>
                   <input
                     type="number"
                     inputMode="numeric"
@@ -226,16 +226,16 @@ export default function GeneratePlanModal({ isOpen, onClose, onSubmit, isPending
                     placeholder="Automático"
                     min={800}
                     max={5000}
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                    className="h-11 w-full rounded-[12px] border-0 bg-[#e8f3f8] px-3 text-[15px] text-[#37474c] focus:outline-none focus:ring-2 focus:ring-[#26566c]"
                   />
                   <p className="text-xs text-slate-400 mt-1">Deixe em branco para calcular a partir do seu Perfil</p>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Nível na Cozinha</label>
+                  <label className="mb-[5px] block text-[13px] font-semibold text-[#191a18]">Nível na Cozinha</label>
                   <select
                     value={form.cookingLevel}
                     onChange={(e) => setForm({ ...form, cookingLevel: e.target.value })}
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                    className="h-11 w-full rounded-[12px] border-0 bg-[#e8f3f8] px-3 text-[15px] text-[#37474c] focus:outline-none focus:ring-2 focus:ring-[#26566c]"
                   >
                     <option value="">Selecione</option>
                     {cookingLevels.map((c) => (
@@ -249,7 +249,7 @@ export default function GeneratePlanModal({ isOpen, onClose, onSubmit, isPending
 
               {/* Alergias */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Alergias / Restrições</label>
+                <label className="mb-[5px] block text-[13px] font-semibold text-[#191a18]">Alergias / Restrições</label>
                 <div className="flex flex-wrap gap-2 mb-2">
                   {commonAllergies.map((allergy) => (
                     <button
@@ -268,21 +268,21 @@ export default function GeneratePlanModal({ isOpen, onClose, onSubmit, isPending
               </div>
 
               {/* Não gosta / prefere */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Não gosta</label>
+                  <label className="mb-[5px] block text-[13px] font-semibold text-[#191a18]">Não gosta</label>
                   <TagInput values={form.dislikedFoods} onChange={(v) => setForm({ ...form, dislikedFoods: v })} placeholder="Ex: Berinjela" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Favoritos / culinárias</label>
+                  <label className="mb-[5px] block text-[13px] font-semibold text-[#191a18]">Favoritos / culinárias</label>
                   <TagInput values={form.preferredFoods} onChange={(v) => setForm({ ...form, preferredFoods: v })} placeholder="Ex: Italiana" />
                 </div>
               </div>
 
               {/* Praticidade */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Tempo Máx. de Preparo (min)</label>
+                  <label className="mb-[5px] block text-[13px] font-semibold text-[#191a18]">Tempo Máx. de Preparo (min)</label>
                   <input
                     type="number"
                     inputMode="numeric"
@@ -290,15 +290,15 @@ export default function GeneratePlanModal({ isOpen, onClose, onSubmit, isPending
                     onChange={(e) => setForm({ ...form, maxPrepTime: Number(e.target.value) })}
                     min={5}
                     max={180}
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                    className="h-11 w-full rounded-[12px] border-0 bg-[#e8f3f8] px-3 text-[15px] text-[#37474c] focus:outline-none focus:ring-2 focus:ring-[#26566c]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Orçamento</label>
+                  <label className="mb-[5px] block text-[13px] font-semibold text-[#191a18]">Orçamento</label>
                   <select
                     value={form.budgetLevel}
                     onChange={(e) => setForm({ ...form, budgetLevel: e.target.value })}
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                    className="h-11 w-full rounded-[12px] border-0 bg-[#e8f3f8] px-3 text-[15px] text-[#37474c] focus:outline-none focus:ring-2 focus:ring-[#26566c]"
                   >
                     {budgetLevels.map((b) => (
                       <option key={b.value} value={b.value}>
@@ -324,30 +324,30 @@ export default function GeneratePlanModal({ isOpen, onClose, onSubmit, isPending
 
               {/* Observações */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Observações adicionais</label>
+                <label className="mb-[5px] block text-[13px] font-semibold text-[#191a18]">Observações adicionais</label>
                 <textarea
                   value={form.additionalNotes}
                   onChange={(e) => setForm({ ...form, additionalNotes: e.target.value })}
                   placeholder="Qualquer coisa que a IA deva saber: horários das refeições, ingredientes que você tem em casa, receitas que quer repetir, etc."
                   rows={3}
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF] resize-none"
+                  className="min-h-[44px] w-full rounded-[12px] border-0 bg-[#e8f3f8] px-3 py-2.5 text-[15px] text-[#37474c] focus:outline-none focus:ring-2 focus:ring-[#26566c] resize-y"
                 />
               </div>
 
-              <div className="flex gap-3 pt-2">
-                <button type="button" onClick={onClose} className="flex-1 py-3 border border-slate-200 rounded-xl text-slate-600 font-medium hover:bg-slate-50 transition-colors">
+              <div className="flex gap-3 pt-1">
+                <button type="button" onClick={onClose} className="hidden flex-1 rounded-full border border-slate-200 px-4 py-3 font-medium text-slate-600 hover:bg-slate-50 sm:block">
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={isPending || !form.dietType}
-                  className="flex-1 py-3 bg-gradient-to-r from-[#007BFF] to-[#28A745] text-white rounded-xl font-medium hover:shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#242723] px-4 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#373a35] disabled:opacity-50"
                 >
                   {isPending ? (
                     "Gerando..."
                   ) : (
                     <>
-                      <Sparkles size={16} /> Gerar Plano
+                      Gerar plano
                     </>
                   )}
                 </button>

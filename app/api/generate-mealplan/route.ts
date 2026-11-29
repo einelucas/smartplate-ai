@@ -240,11 +240,12 @@ Regras importantes:
 - Se "incluir_lanches" for false, retorne "lanches" como um array vazio em todos os dias.
 - Leve "observacoes_adicionais" em conta se houver algo relevante ali.
 - Ajuste as calorias totais do dia para ficar próximo de "calorias_diarias_alvo".
+- Para cada refeição, inclua ingredientes com quantidades práticas e um modo_preparo como array de 2 a 5 etapas claras e executáveis, respeitando tempo e ingredientes.
 
 Retorne APENAS JSON com esta estrutura exata (sem markdown, sem texto):
 {
   "segunda": {
-    "cafe": { "nome": "string", "descricao": "string", "emoji": "string", "calorias": 0, "proteina": 0, "carboidratos": 0, "gordura": 0, "tempo_preparo": 0, "dificuldade": "Fácil", "ingredientes": [] },
+    "cafe": { "nome": "string", "descricao": "string", "emoji": "string", "calorias": 0, "proteina": 0, "carboidratos": 0, "gordura": 0, "tempo_preparo": 0, "dificuldade": "Fácil", "ingredientes": ["Ingrediente com quantidade"], "modo_preparo": ["Passo 1: descrição breve", "Passo 2: descrição breve"] },
     "almoco": { mesmo formato },
     "jantar": { mesmo formato },
     "lanches": [ { mesmo formato } ]
@@ -293,6 +294,7 @@ function convertMeal(meal: any): any {
     carboidratos: meal.carboidratos ?? 0,
     gordura: meal.gordura ?? 0,
     ingredientes: meal.ingredientes || [],
+    modo_preparo: meal.modo_preparo || meal.instructions || [],
   };
 }
 
