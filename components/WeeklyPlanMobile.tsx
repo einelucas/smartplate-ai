@@ -10,11 +10,11 @@ import {
 
 export interface WeeklyMobileMeal {
   name: string;
-  description?: string;
+  description: string;
   calories: number;
-  prep_time?: number;
-  difficulty?: string;
-  rating?: number;
+  prep_time: number;
+  difficulty: string;
+  rating: number;
   emoji?: string;
   proteina?: number;
   carboidratos?: number;
