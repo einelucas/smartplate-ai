@@ -1,5 +1,6 @@
 import { getLocalDateString, toUtcDateOnly } from "@/lib/community/dates";
 import { storyMilo } from "./story-milo";
+import { buildMidnightWeekStory } from "./story-week-midnight";
 
 export type StoryKind = "weight" | "week" | "achievement";
 export type StoryTheme = "signature" | "performance" | "minimal";
@@ -10,7 +11,7 @@ export const STORY_THEMES = [
 ] as const;
 export type StoryPeriod = 7 | 15 | 30;
 export interface WeightEntry { date: string; weight: number }
-export interface WeeklyStory { start: string; end: string; activeDays: number; mealCount: number; waterMl: number; waterGoalDays: number }
+export interface WeeklyStory { start: string; end: string; activeDays: number; activeDates?: string[]; mealCount: number; waterMl: number; waterGoalDays: number }
 export interface AchievementStory { title: string; description: string; unlockedAt: string | null; rarity?: string }
 export interface StoryInput {
   kind: StoryKind; theme: StoryTheme; name?: string;
@@ -52,6 +53,9 @@ export function goalProgress(start?: number, current?: number, target?: number) 
   return Math.max(0, Math.min(100, Math.round((current-start)/(target-start)*100)));
 }
 export function buildStorySvg(input: StoryInput) {
+  if (input.kind === "week" && input.theme === "performance" && input.week) {
+    return buildMidnightWeekStory({ ...input, week: input.week });
+  }
   const night = input.theme === "performance";
   const celebration = input.theme === "minimal";
   const ink = night ? "#F9F5E8" : "#06432C";

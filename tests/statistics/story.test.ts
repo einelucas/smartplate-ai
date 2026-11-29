@@ -56,9 +56,28 @@ test("all story types retain the brand themes and Milo",()=>{
    for(const kind of ["weight","week","achievement"] as const){
      const svg=buildStorySvg({...base,theme:theme.id,kind,week:{start:"2026-11-22",end:"2026-11-28",activeDays:6,mealCount:10,waterMl:9000,waterGoalDays:4},achievement:{title:"Constância",description:"Registros",unlockedAt:null}});
      assert.match(svg,/aria-label="Milo"/);
-     assert.match(svg,/href="data:image\/webp;base64,UklGR/);
+     assert.match(svg,kind==="week" && theme.id==="performance" ? /href="data:image\/png;base64,iVBOR/ : /href="data:image\/webp;base64,UklGR/);
      assert.match(svg,/font-family="sans-serif"/);
      assert.ok(!svg.includes("Manrope"));
    }
  }
+});
+
+test("Midnight week reproduces Figma geometry with actual day states and privacy",()=>{
+  const base={kind:"week" as const,theme:"performance" as const,period:7 as const,showWeight:false,logs:[],streak:4,currentWeight:80,week:{start:"2026-11-23",end:"2026-11-27",activeDays:3,activeDates:["2026-11-23","2026-11-25","2026-11-27"],mealCount:10,waterMl:9000,waterGoalDays:4}};
+  const svg=buildStorySvg(base);
+  assert.match(svg,/width="1080" height="1920"/);
+  assert.match(svg,/fill="#0B3820"/);
+  assert.match(svg,/3 de 7/);
+  assert.match(svg,/43%/);
+  assert.match(svg,/Faltam 4 dias/);
+  assert.match(svg,/data-date="2026-11-23" data-state="done"/);
+  assert.match(svg,/data-date="2026-11-24" data-state="missed"/);
+  assert.match(svg,/data-date="2026-11-27" data-state="today-done"/);
+  assert.match(svg,/data-date="2026-11-28" data-state="upcoming"/);
+  assert.equal((svg.match(/data-state=/g)??[]).length,7);
+  assert.match(svg,/CONSIDERAÇÃO DO MILO/);
+  assert.ok(!svg.includes("Peso atual"));
+  assert.match(buildStorySvg({...base,showWeight:true,name:"Meu nome"}),/Peso atual: 80 kg/);
+  assert.match(buildStorySvg({...base,theme:"signature"}),/RESUMO SEMANAL/);
 });

@@ -15,7 +15,7 @@ export async function GET() {
     const [days, water, meals] = await Promise.all([
       prisma.dailyActivity.findMany({
         where: { userId, date: { gte: toUtcDateOnly(mondayStr), lte: toUtcDateOnly(today) } },
-        select: { qualifiesForStreak: true, waterGoalCompleted: true },
+        select: { date: true, qualifiesForStreak: true, waterGoalCompleted: true },
       }),
       getWeeklyHistory(prisma, userId, timezone, today),
       prisma.xpEvent.findMany({
@@ -30,6 +30,7 @@ export async function GET() {
     return NextResponse.json({
       start: mondayStr, end: today,
       activeDays: days.filter(d => d.qualifiesForStreak).length,
+      activeDates: days.filter(d => d.qualifiesForStreak).map(d => d.date.toISOString().slice(0, 10)),
       mealCount,
       waterMl: water.filter(d => d.date <= today).reduce((sum, d) => sum + d.totalMl, 0),
       waterGoalDays: days.filter(d => d.waterGoalCompleted).length,
