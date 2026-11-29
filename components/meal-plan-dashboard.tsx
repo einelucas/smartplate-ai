@@ -19,6 +19,7 @@ import {
   Loader2,
   ChevronDown,
   Share2,
+  X,
 } from "lucide-react";
 import Link from "next/link";
 import { celebrateStreakIfMilestone } from "@/components/social/AchievementCelebration";
@@ -233,49 +234,46 @@ function SwapModal({ isOpen, onClose, onSelect, options, isLoading, isApplying }
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 sm:p-8"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={{ scale: 0.9, y: 20 }}
-            animate={{ scale: 1, y: 0 }}
-            exit={{ scale: 0.9, y: 20 }}
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[60] overflow-y-auto bg-[#f1f7fa] p-4 sm:flex sm:items-center sm:justify-center sm:bg-black/50 sm:backdrop-blur-sm"
+          onClick={onClose}>
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl p-5 sm:p-8 w-full max-w-lg max-h-[85vh] overflow-y-auto shadow-2xl"
-          >
-            <h3 className="text-xl font-bold text-slate-800 mb-2">Trocar Refeição</h3>
-            <p className="text-slate-500 mb-6">Escolha uma alternativa sugerida pela IA:</p>
-
+            className="mx-auto w-full max-w-lg sm:max-h-[85vh] sm:overflow-y-auto sm:rounded-[24px] sm:bg-[#f1f7fa] sm:p-4">
+            <div className="mb-4 flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-[26px] font-semibold tracking-[-0.04em] text-[#191a18]">Trocar refeição</h3>
+                <p className="text-[14px] text-[#596568]">Escolha uma alternativa sugerida pela IA.</p>
+              </div>
+              <button type="button" onClick={onClose} aria-label="Fechar" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e8f3f8] text-[#26566c]">
+                <X size={19} />
+              </button>
+            </div>
             {isLoading ? (
-              <div className="flex flex-col items-center justify-center py-10 gap-3">
-                <Loader2 size={28} className="animate-spin text-[#007BFF]" />
-                <p className="text-sm text-slate-400">Gerando sugestões personalizadas...</p>
+              <div className="flex flex-col items-center justify-center gap-3 rounded-[24px] bg-white py-12">
+                <Loader2 size={28} className="animate-spin text-[#26566c]" />
+                <p className="text-[14px] text-[#596568]">Preparando alternativas personalizadas...</p>
               </div>
             ) : options?.length ? (
-              <div className="space-y-3">
+              <div className="space-y-[18px]">
                 {options.map((opt: any, i: number) => (
-                  <motion.button
-                    key={i}
-                    whileTap={{ scale: 0.98 }}
-                    disabled={isApplying}
-                    onClick={() => onSelect(opt)}
-                    className="w-full flex items-center gap-4 p-4 bg-slate-50 rounded-xl hover:bg-[#007BFF]/10 hover:border-[#007BFF] border-2 border-transparent transition-all disabled:opacity-50"
-                  >
-                    <span className="text-3xl">{opt.emoji}</span>
-                    <div className="text-left flex-1">
-                      <p className="font-semibold text-slate-700">{opt.name}</p>
-                      <p className="text-sm text-slate-500">{opt.calories} kcal</p>
-                    </div>
-                    <span className="text-[#007BFF] text-sm font-medium">{isApplying ? "..." : "Selecionar"}</span>
-                  </motion.button>
+                  <div key={i} className="space-y-2.5 rounded-[24px] bg-white p-4">
+                    <h4 className="break-words text-[18px] font-semibold leading-tight text-[#191a18]">{opt.name}</h4>
+                    <p className="text-[15px] text-[#596568]">
+                      {opt.calories} kcal{opt.prep_time ? " · " + opt.prep_time + " min" : ""}
+                    </p>
+                    <button type="button" disabled={isApplying} onClick={() => onSelect(opt)}
+                      className={"min-h-[44px] w-full rounded-full text-[14px] font-semibold disabled:opacity-50 " +
+                        (i === 0 ? "bg-[#242723] text-white" : "bg-[#e8f3f8] text-[#26566c]")}>
+                      {isApplying ? "Aplicando..." : "Selecionar alternativa"}
+                    </button>
+                  </div>
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-slate-400 text-center py-6">Não foi possível gerar sugestões agora. Tente novamente.</p>
+              <div className="rounded-[24px] bg-white p-5 text-center text-[14px] text-[#596568]">
+                Não foi possível gerar sugestões agora. Tente novamente.
+              </div>
             )}
           </motion.div>
         </motion.div>
