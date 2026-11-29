@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Manrope } from "next/font/google";
-import { X, Share2, Download, TrendingUp, CalendarDays, Trophy } from "lucide-react";
+import { X, Share2, Download } from "lucide-react";
+import Image from "next/image";
 import type { AchievementsResponse } from "@/hooks/useAchievements";
 import { buildStorySvg, storyPng, getStoryWeights, STORY_THEMES, type StoryKind, type StoryTheme, type StoryPeriod, type WeightEntry, type WeeklyStory } from "@/lib/statistics/story";
 
@@ -13,7 +14,7 @@ interface Props {
   onClose: () => void; weightLogs: WeightEntry[]; startWeight?: number; targetWeight?: number;
   currentWeight?: number; displayName: string; timezone?: string; streak?: number;
 }
-const kinds = [{ id:"weight", label:"Peso", Icon:TrendingUp },{ id:"week", label:"Semana", Icon:CalendarDays },{ id:"achievement", label:"Conquista", Icon:Trophy }] as const;
+const kinds = [{ id:"weight", label:"Peso", image:"/milo/story-weight.webp" },{ id:"week", label:"Semana", image:"/milo/story-week.webp" },{ id:"achievement", label:"Conquista", image:"/milo/story-achievement.webp" }] as const;
 const choice = (active: boolean) => "rounded-xl border px-3 py-2 text-sm font-medium transition-colors "+(active?"border-[#007BFF] bg-[#007BFF]/10 text-[#007BFF]":"border-slate-200 text-slate-600 hover:bg-slate-50");
 export default function StatisticsStoryModal({onClose,weightLogs,startWeight,targetWeight,currentWeight,displayName,timezone,streak}:Props){
   const dialog=useRef<HTMLDialogElement>(null);
@@ -78,7 +79,7 @@ export default function StatisticsStoryModal({onClose,weightLogs,startWeight,tar
       <div className="grid gap-5 p-4 sm:grid-cols-[1fr_1fr] sm:p-6">
         <div className="space-y-4">
           <div className="grid grid-cols-3 gap-2" role="group" aria-label="Tipo de story">
-            {kinds.map(({id,label,Icon})=><button key={id} type="button" aria-pressed={kind===id} onClick={()=>setKind(id)} className={choice(kind===id)+" flex flex-col items-center gap-1"}><Icon size={18}/>{label}</button>)}
+            {kinds.map(({id,label,image})=><button key={id} type="button" aria-pressed={kind===id} onClick={()=>setKind(id)} className={"flex min-w-0 flex-col items-center gap-1.5 overflow-hidden rounded-xl border p-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007BFF] "+(kind===id?"border-[#007BFF] bg-[#007BFF]/10 text-[#007BFF]":"border-slate-200 text-slate-600 hover:bg-slate-50")}><Image src={image} alt="" width={128} height={128} unoptimized className="aspect-square h-auto w-full rounded-lg object-contain"/><span className="pb-1 text-center text-xs font-semibold leading-tight sm:text-sm">{label}</span></button>)}
           </div>
           {kind==="weight"&&<div><p className="mb-2 text-xs font-semibold text-slate-600">Período</p><div className="flex gap-2">{([7,15,30] as const).map(n=><button type="button" key={n} aria-pressed={period===n} className={choice(period===n)} onClick={()=>setPeriod(n)}>{n} dias</button>)}</div></div>}
           {kind==="achievement"&&unlocked.length>0&&<label className="block text-xs font-semibold text-slate-600">Conquista<select value={achievement?.code??""} onChange={e=>setCode(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm">{unlocked.map(a=><option key={a.code} value={a.code}>{a.title}</option>)}</select></label>}
