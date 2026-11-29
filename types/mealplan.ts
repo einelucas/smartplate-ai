@@ -11,6 +11,7 @@ export interface Meal {
   tempo_preparo: number; // minutos
   dificuldade: "Fácil" | "Médio" | "Difícil";
   ingredientes: string[];
+  modo_preparo?: string[];
   // metadados opcionais
   id?: string;
   rating?: number;
