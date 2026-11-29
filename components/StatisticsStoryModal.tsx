@@ -2,12 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Manrope } from "next/font/google";
 import { X, Share2, Download, TrendingUp, CalendarDays, Trophy } from "lucide-react";
 import type { AchievementsResponse } from "@/hooks/useAchievements";
 import { buildStorySvg, storyPng, getStoryWeights, STORY_THEMES, type StoryKind, type StoryTheme, type StoryPeriod, type WeightEntry, type WeeklyStory } from "@/lib/statistics/story";
 
-const storyFont = Manrope({ subsets: ["latin"], weight: "variable", display: "swap", preload: false });
 
 interface Props {
   onClose: () => void; weightLogs: WeightEntry[]; startWeight?: number; targetWeight?: number;
@@ -46,7 +44,7 @@ export default function StatisticsStoryModal({onClose,weightLogs,startWeight,tar
   },[kind,theme,period,weightLogs,startWeight,targetWeight,currentWeight,timezone,showWeight,showGraph,showGoal,showName,displayName,weekly.data,streak,achievement,hasWeights]);
   useEffect(()=>{
     let cancelled=false;let url:string|undefined;setRenderError(false);setShareError("");
-    if(svg) storyPng(svg,storyFont.style.fontFamily).then(blob=>{
+    if(svg) storyPng(svg,getComputedStyle(document.body).fontFamily).then(blob=>{
       if(cancelled)return;
       url=URL.createObjectURL(blob);
       setRendered({svg,file:new File([blob],`smartplate-estatisticas-${theme}.png`,{type:"image/png"}),url});
@@ -70,7 +68,7 @@ export default function StatisticsStoryModal({onClose,weightLogs,startWeight,tar
   const error=kind==="week"&&weekly.isError||kind==="achievement"&&achievements.isError;
   return (
     <dialog ref={dialog} onCancel={e=>{e.preventDefault();onClose();}} onClick={e=>{if(e.target===e.currentTarget)onClose();}}
-      aria-labelledby="statistics-story-title" className={storyFont.className+" fixed m-auto w-[calc(100%-1rem)] max-w-3xl max-h-[92dvh] overflow-auto rounded-2xl bg-white p-0 shadow-xl backdrop:bg-black/50"}>
+      aria-labelledby="statistics-story-title" className={"fixed m-auto w-[calc(100%-1rem)] max-w-3xl max-h-[92dvh] overflow-auto rounded-2xl bg-white p-0 shadow-xl backdrop:bg-black/50"}>
       <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-100 bg-white p-4">
         <div><h2 id="statistics-story-title" className="font-bold text-slate-800">Compartilhar estatísticas</h2><p className="text-xs text-slate-500">Crie um story personalizado</p></div>
         <button type="button" aria-label="Fechar" onClick={onClose} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><X size={22}/></button>
@@ -86,7 +84,7 @@ export default function StatisticsStoryModal({onClose,weightLogs,startWeight,tar
             <p className="mb-2 text-xs font-semibold text-slate-600">Estilo do story</p>
             <div className="grid grid-cols-3 gap-2" role="group" aria-label="Estilo visual">
               {STORY_THEMES.map(option=><button key={option.id} type="button" aria-pressed={theme===option.id} onClick={()=>setTheme(option.id)} className={choice(theme===option.id)+" flex min-w-0 flex-col items-center gap-2 px-1.5"}>
-                <span aria-hidden="true" className="relative flex aspect-[9/12] w-full max-w-[54px] flex-col justify-center gap-1 overflow-hidden rounded-md border border-black/10 p-1.5" style={{background:option.id==="signature"?"linear-gradient(145deg,#1468E9,#1036A6)":option.color,color:option.id==="minimal"?"#096BD3":"#FFFFFF"}}>
+                <span aria-hidden="true" className="relative flex aspect-[9/12] w-full max-w-[54px] flex-col justify-center gap-1 overflow-hidden rounded-md border border-black/10 p-1.5" style={{background:option.id==="minimal"?"linear-gradient(145deg,#087942,#68B938)":option.color,color:option.id==="signature"?"#087A3D":"#D0F64A"}}>
                   <span className="h-1 w-1/3 rounded-full bg-current opacity-60"/>
                   <span className="text-base font-extrabold leading-none">−</span>
                   <svg viewBox="0 0 40 15" className="w-full" fill="none"><path d="M1 2L11 5L20 4L30 11L39 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>

@@ -49,3 +49,15 @@ test("weight story respects graph, goal and exact weight visibility",()=>{
  assert.ok(visible.includes("50%"));
  assert.ok(visible.includes('stroke-width="10"'));
 });
+
+test("all story types retain the brand themes and Milo",()=>{
+ const base={period:7 as const,showWeight:false,logs:[]};
+ for(const theme of STORY_THEMES){
+   for(const kind of ["weight","week","achievement"] as const){
+     const svg=buildStorySvg({...base,theme:theme.id,kind,week:{start:"2026-11-22",end:"2026-11-28",activeDays:6,mealCount:10,waterMl:9000,waterGoalDays:4},achievement:{title:"Constância",description:"Registros",unlockedAt:null}});
+     assert.match(svg,/aria-label="Milo"/);
+     assert.match(svg,/font-family="sans-serif"/);
+     assert.ok(!svg.includes("Manrope"));
+   }
+ }
+});
