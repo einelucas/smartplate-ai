@@ -370,7 +370,7 @@ export default function WeeklyPlanMobile({
                     <p className="mt-1 text-[13px] text-[#596568]">{new Date(plan.createdAt).toLocaleDateString("pt-BR")}{plan.calories ? " · " + plan.calories + " kcal" : ""}</p>
                   </button>
                   <div className="flex items-center gap-[5px]">
-                    <button type="button" onClick={() => onTogglePlanFavorite(plan.id, !plan.favorite)} className={BUTTON + " !w-11 !px-0"} aria-label={plan.favorite ? "Desfavoritar plano" : "Favoritar plano"}><Bookmark size={18} fill={plan.favorite ? "#26566c" : "none"} /></button>
+                    <button type="button" onClick={() => onTogglePlanFavorite(plan.id, !plan.favorite)} className={BUTTON + " !w-11 !px-0"} aria-label={plan.favorite ? "Desfavoritar plano" : "Favoritar plano"}><Heart size={18} fill={plan.favorite ? "#26566c" : "none"} /></button>
                     <button type="button" onClick={() => setDeleteTarget(plan)} className={BUTTON + " !w-11 !px-0"} aria-label="Excluir plano"><Trash2 size={18} /></button>
                   </div>
                 </div>
@@ -453,13 +453,21 @@ export default function WeeklyPlanMobile({
       </div>
 
       {deleteTarget && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#191a18]/45 p-4" role="dialog" aria-modal="true" aria-label="Excluir plano">
-          <div className="w-full max-w-[390px] space-y-4 rounded-[24px] bg-white p-5">
-            <div className="flex items-center justify-between"><h2 className="text-[22px] font-semibold">Excluir plano</h2><button type="button" aria-label="Fechar" onClick={() => setDeleteTarget(null)} className={BUTTON + " !w-11 !px-0"}><X size={18} /></button></div>
-            <p className="text-[15px] text-[#596568]">Deseja excluir “{planLabel(deleteTarget)}”? Esta ação não pode ser desfeita.</p>
-            <button type="button" disabled={isDeleting} onClick={() => { onDeletePlan(deleteTarget.id); setDeleteTarget(null); }}
-              className="h-11 w-full rounded-full bg-[#242723] text-sm font-semibold text-white disabled:opacity-60">{isDeleting ? "Excluindo..." : "Excluir plano"}</button>
-            <button type="button" onClick={() => setDeleteTarget(null)} className={BUTTON + " w-full"}>Cancelar</button>
+        <div className="fixed inset-0 z-[70] overflow-y-auto bg-[#f1f7fa] p-4" role="dialog" aria-modal="true" aria-label="Excluir plano">
+          <div className="mx-auto w-full max-w-[540px] space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-[26px] font-semibold tracking-[-0.045em] text-[#191a18]">Excluir plano</h2>
+              <button type="button" aria-label="Fechar" onClick={() => setDeleteTarget(null)} className={BUTTON + " !w-11 !px-0"}><X size={18} /></button>
+            </div>
+            <div className="space-y-3 rounded-[24px] bg-white p-4">
+              <p className="text-[17px] font-semibold text-[#191a18]">{planLabel(deleteTarget)}</p>
+              <p className="text-[15px] leading-snug text-[#596568]">O plano será removido dos seus planos salvos. Esta ação não pode ser desfeita.</p>
+              <div className="grid grid-cols-2 gap-[9px]">
+                <button type="button" onClick={() => setDeleteTarget(null)} className={BUTTON + " w-full"}>Cancelar</button>
+                <button type="button" disabled={isDeleting} onClick={() => { onDeletePlan(deleteTarget.id); setDeleteTarget(null); }}
+                  className="min-h-11 w-full rounded-full bg-[#af2929] text-[14px] font-semibold text-white disabled:opacity-60">{isDeleting ? "Excluindo..." : "Excluir plano"}</button>
+              </div>
+            </div>
           </div>
         </div>
       )}
