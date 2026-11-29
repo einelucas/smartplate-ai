@@ -7,8 +7,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Loader2 } from "lucide-react";
-import { ACTIVITY_INTENSITIES, ACTIVITY_TYPES, ACTIVITY_TYPE_ICON_KEY, findActivityTypeLabel } from "@/lib/activity/options";
-import { resolveIcon } from "@/components/icon-registry";
+import { ACTIVITY_INTENSITIES, ACTIVITY_TYPES, findActivityTypeLabel } from "@/lib/activity/options";
+import Image from "next/image";
+import { activityMiloImage } from "@/lib/activity/milo";
 import { useCreateActivity } from "@/hooks/useActivities";
 import { useMyGroups } from "@/hooks/useCommunity";
 import { useOpenPostComposer } from "@/components/social/PostComposerProvider";
@@ -150,19 +151,20 @@ export default function RegisterActivityModal({
                   <label className="block text-xs font-medium text-slate-500 mb-2">Tipo de atividade</label>
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                     {ACTIVITY_TYPES.map((t) => {
-                      const Icon = resolveIcon(ACTIVITY_TYPE_ICON_KEY[t.value]);
+
                       const selected = activityType === t.value;
                       return (
                         <button
                           key={t.value}
                           type="button"
                           onClick={() => setActivityType(t.value)}
-                          className={`flex flex-col items-center gap-1 p-2.5 rounded-xl border-2 text-center transition-colors ${
-                            selected ? "border-[#007BFF] bg-[#007BFF]/10" : "border-slate-200 bg-white hover:border-slate-300"
+                          aria-pressed={selected}
+                          className={`min-w-0 flex flex-col overflow-hidden rounded-xl border-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+                            selected ? "border-[#007BFF] bg-blue-50" : "border-slate-200 bg-white hover:border-slate-400"
                           }`}
                         >
-                          <Icon size={20} weight={selected ? "duotone" : "regular"} className={selected ? "text-[#007BFF]" : "text-slate-400"} />
-                          <span className={`text-[11px] font-medium ${selected ? "text-[#007BFF]" : "text-slate-600"}`}>{t.label}</span>
+                          <Image src={activityMiloImage(t.value)} alt="" width={320} height={210} unoptimized className="block w-full aspect-[3/2] object-cover" />
+                          <span style={{ fontFamily: "inherit" }} className={`w-full px-0.5 py-1.5 text-[11px] sm:text-xs font-semibold leading-tight ${selected ? "text-[#007BFF]" : "text-slate-700"}`}>{t.label}</span>
                         </button>
                       );
                     })}
