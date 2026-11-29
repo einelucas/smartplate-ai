@@ -25,6 +25,7 @@ import { celebrateStreakIfMilestone } from "@/components/social/AchievementCeleb
 import { queueAchievementUnlocks } from "@/components/achievements/AchievementUnlockProvider";
 import MealTypeIcon, { type MealType } from "./MealTypeIcon";
 import type { GeneratePlanFormData } from "./GeneratePlanModal";
+import WeeklyPlanMobile from "./WeeklyPlanMobile";
 
 // Formulário de geração (IA) só abre sob clique — não precisa entrar no
 // bundle inicial de /mealplan.
@@ -486,7 +487,30 @@ export default function MealPlanDashboard() {
   const monthLabel = new Date().toLocaleDateString("pt-BR", { month: "long" });
 
   return (
-    <div className="p-4 sm:p-8">
+    <>
+      <div className="md:hidden">
+        <WeeklyPlanMobile
+          weekDays={weekDays}
+          selectedDay={selectedDay}
+          onSelectDay={setSelectedDay}
+          selectedMeal={selectedMeal}
+          onSelectMeal={setSelectedMeal}
+          savedPlans={savedPlans}
+          activePlan={activePlan}
+          dayPlan={dayPlan}
+          consumed={dailySummary}
+          onSelectPlan={(id) => setSelectedPlanId(id)}
+          onTogglePlanFavorite={(id, favorite) => toggleFavoriteMutation.mutate({ planId: id, favorite })}
+          onDeletePlan={(id) => deletePlanMutation.mutate(id)}
+          onGenerate={() => setShowGenerateModal(true)}
+          onUpdateMeal={(mealType, patch, snackIndex) => updateMealMutation.mutate({ mealType, patch, snackIndex })}
+          onSwap={openSwap}
+          onShare={(meal) => setShareMealTarget(meal)}
+          isUpdating={updateMealMutation.isPending}
+          isDeleting={deletePlanMutation.isPending}
+        />
+      </div>
+      <div className="hidden md:block p-4 sm:p-8">
       {/* Header actions */}
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
         <div>
@@ -699,6 +723,7 @@ export default function MealPlanDashboard() {
         </div>
       )}
 
+      </div>
       <SwapModal
         isOpen={showSwapModal}
         onClose={() => setShowSwapModal(false)}
@@ -726,6 +751,6 @@ export default function MealPlanDashboard() {
           onClose={() => setShareMealTarget(null)}
         />
       )}
-    </div>
+    </>
   );
 }
