@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, Bookmark, Check, CheckCheck, ChevronLeft, ChevronRight,
-  Clock3, Coffee, Cookie, Heart, ListChecks, Loader2, Moon, MoreHorizontal,
+  Clock3, Coffee, Cookie, Heart, Loader2, Moon, MoreHorizontal,
   RefreshCw, Share2, ShoppingCart, Sparkles, Star, Sun, Trash2, X,
 } from "lucide-react";
 
@@ -69,7 +69,6 @@ type MealSlot = "breakfast" | "lunch" | "dinner" | "snacks";
 const BUTTON = "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#e8f3f8] px-3 text-[13px] font-semibold text-[#26566c] transition-colors active:bg-[#d8eaf2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#26566c]";
 const SURFACE = "rounded-[24px] bg-white";
 const INK = "text-[#191a18]";
-const SECONDARY = "text-[#596568]";
 const MEAL_TYPES: { id: MealSlot; label: string; icon: typeof Sun }[] = [
   { id: "breakfast", label: "Café da manhã", icon: Coffee },
   { id: "lunch", label: "Almoço", icon: Sun },
@@ -122,7 +121,7 @@ export default function WeeklyPlanMobile({
   const chosenDate = datePlus(start, selectedDay);
   const isCurrentWeek = weekOffset === 0;
   const shownPlan = isCurrentWeek ? activePlan : null;
-  const day = isCurrentWeek ? dayPlan : {};
+  const day: WeeklyMobileDay = isCurrentWeek ? dayPlan : {};
   const meals: { meal: WeeklyMobileMeal; type: MealSlot; snackIndex?: number }[] = [
     ...(["breakfast", "lunch", "dinner"] as const)
       .filter((type) => !!day[type])
