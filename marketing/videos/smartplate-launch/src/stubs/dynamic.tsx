@@ -1,0 +1,1 @@
+import React,{lazy,Suspense} from 'react';export default function dynamic(loader:any){const Component=lazy(loader);return function Dynamic(props:any){return props.isOpen||props.open?<Suspense fallback={null}><Component {...props}/></Suspense>:null;}}

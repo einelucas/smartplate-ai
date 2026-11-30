@@ -1,0 +1,1 @@
+import React from 'react';export default function Image({unoptimized,priority,fill,quality,...p}:any){return <img {...p}/>}

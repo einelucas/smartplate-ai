@@ -1,0 +1,31 @@
+name: SmartPlate launch render
+on:
+  push:
+    branches: ['marketing/smartplate-launch']
+    paths: ['marketing/videos/smartplate-launch/**', '.github/workflows/smartplate-launch.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm install && npx playwright install --with-deps chromium
+        working-directory: marketing/videos/smartplate-launch
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && python3 -m pip install pillow numpy
+      - run: npm run export
+        working-directory: marketing/videos/smartplate-launch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smartplate-launch
+          path: |
+            marketing/videos/smartplate-launch/output/
+            marketing/videos/smartplate-launch/assets/captures/
+          if-no-files-found: warn

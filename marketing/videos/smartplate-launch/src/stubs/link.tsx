@@ -1,0 +1,1 @@
+import React from 'react';export default function Link({prefetch,replace,scroll,children,...p}:any){return <a {...p}>{children}</a>}

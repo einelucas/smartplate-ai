@@ -1,0 +1,1 @@
+export const usePathname=()=>location.pathname;export const useRouter=()=>({push:(s:string)=>location.assign(s),replace:(s:string)=>history.replaceState(null,'',s),back:()=>history.back()});export const useSearchParams=()=>new URLSearchParams(location.search);

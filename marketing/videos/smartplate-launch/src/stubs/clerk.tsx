@@ -1,0 +1,1 @@
+export const useUser=()=>({isLoaded:true,isSignedIn:true,user:{id:'demo',firstName:'Alex',fullName:'Alex'}});export const useClerk=()=>({signOut:()=>{}});
