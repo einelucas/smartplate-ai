@@ -10,6 +10,7 @@ import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { DIET_TYPES, ALLERGY_OPTIONS, FOOD_SUGGESTION_OPTIONS, COOKING_LEVELS, DIET_GOALS, BUDGET_LEVELS, MAX_PREP_TIME_OPTIONS, ACTIVITY_LEVELS } from "@/lib/profile/options";
 import type { PhysicalData, SocialProfileSummary, UserPreferences } from "@/types/profile";
 import Avatar from "@/components/social/Avatar";
+import styles from "@/app/profile/edit-profile-modal.module.css";
 
 interface EditProfileModalProps {
   isOpen: boolean;
@@ -205,7 +206,7 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className={styles.overlay}
           onClick={onClose}
         >
           <motion.div
@@ -213,41 +214,46 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.9, y: 20 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
+            className={styles.modal}
           >
-            <div className="p-6 border-b border-slate-100 flex justify-between items-center sticky top-0 bg-white z-10">
-              <h2 className="text-xl font-bold text-slate-800">Editar Perfil</h2>
-              <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
-                <X size={20} className="text-slate-400" />
+            <div className={styles.header}>
+              <div>
+                <p className={styles.eyebrow}>Sua conta</p>
+                <h2 className={styles.title}>Editar perfil</h2>
+              </div>
+              <button type="button" onClick={onClose} aria-label="Fechar edição de perfil" className={styles.closeButton}>
+                <X size={19} />
               </button>
             </div>
 
-            <div className="flex px-6 pt-4 gap-1 border-b border-slate-100 sticky top-[73px] bg-white z-10">
+            <div className={styles.tabs} role="tablist" aria-label="Seções do perfil">
               {tabs.map((t) => (
                 <button
                   key={t.id}
+                  id={`profile-tab-${t.id}`}
                   type="button"
+                  role="tab"
+                  aria-selected={tab === t.id}
+                  aria-controls={`profile-panel-${t.id}`}
                   onClick={() => setTab(t.id)}
-                  className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
-                    tab === t.id ? "border-[#007BFF] text-[#007BFF]" : "border-transparent text-slate-400"
-                  }`}
+                  className={`${styles.tab} ${tab === t.id ? styles.activeTab : ""}`}
                 >
-                  <t.icon size={14} /> {t.label}
+                  <t.icon size={15} /> {t.label}
                 </button>
               ))}
             </div>
 
-            <form onSubmit={handleSubmit} className="p-6 space-y-6">
+            <form onSubmit={handleSubmit} className={styles.form}>
               {tab === "identidade" && (
-                <div className="space-y-5">
-                  <div className="flex items-center gap-4">
+                <div id="profile-panel-identidade" role="tabpanel" aria-labelledby="profile-tab-identidade" className={styles.panel}>
+                  <div className={styles.avatarRow}>
                     <div className="relative">
                       <Avatar
                         avatarUrl={socialProfile?.avatarUrl}
                         name={user?.firstName || "U"}
-                        sizeClassName="w-20 h-20 border-4 border-slate-100"
+                        sizeClassName={styles.avatar}
                         textSizeClassName="text-3xl"
-                        fallbackClassName="bg-gradient-to-br from-[#007BFF] to-[#28A745] text-white"
+                        fallbackClassName={styles.avatarFallback}
                       />
                       {uploadingImage && (
                         <div className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center">
@@ -262,7 +268,7 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
                           disabled={uploadingImage}
-                          className="flex-1 py-2 px-4 border-2 border-dashed border-[#007BFF]/30 rounded-xl text-sm font-medium text-[#007BFF] hover:bg-[#007BFF]/5 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                          className={styles.uploadButton}
                         >
                           <Upload size={16} />
                           {uploadingImage ? "Enviando..." : "Trocar foto"}
@@ -274,89 +280,89 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
                             disabled={uploadingImage}
                             title="Remover foto personalizada"
                             aria-label="Remover foto personalizada"
-                            className="px-3 border-2 border-dashed border-slate-200 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50 transition-colors disabled:opacity-50"
+                            className={styles.removePhotoButton}
                           >
                             Remover
                           </button>
                         )}
                       </div>
-                      <p className="text-xs text-slate-400 mt-2">Formatos: JPG, PNG, WebP • Máx 5MB</p>
+                      <p className={styles.helper}>Formatos: JPG, PNG, WebP • Máx 5MB</p>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1">Nome</label>
+                    <label className={styles.label}>Nome</label>
                     <input
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value.slice(0, 40))}
-                      className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                      className={styles.field}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1">Nome de usuário</label>
+                    <label className={styles.label}>Nome de usuário</label>
                     <div className="relative">
-                      <AtSign size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <AtSign size={14} className={styles.usernameIcon} />
                       <input
                         value={username}
                         onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, "").slice(0, 24))}
-                        className="w-full pl-8 pr-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                        className={`${styles.field} ${styles.usernameField}`}
                       />
                     </div>
                     {username.length >= 3 && (
-                      <p className={`text-xs mt-1 ${checkingUsername ? "text-slate-400" : availability?.available ? "text-[#28A745]" : "text-red-500"}`}>
+                      <p className={`${styles.availability} ${checkingUsername ? styles.availabilityPending : availability?.available ? styles.availabilityAvailable : styles.availabilityUnavailable}`}>
                         {checkingUsername ? "Verificando..." : availability?.available ? "Disponível" : availability ? "Indisponível" : ""}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1">Bio</label>
+                    <label className={styles.label}>Bio</label>
                     <textarea
                       value={bio}
                       onChange={(e) => setBio(e.target.value.slice(0, 280))}
                       rows={2}
-                      className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF] resize-none"
+                      className={`${styles.field} ${styles.textarea}`}
                     />
                   </div>
                 </div>
               )}
 
               {tab === "dados" && (
-                <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
+                <div id="profile-panel-dados" role="tabpanel" aria-labelledby="profile-tab-dados" className={styles.panel}>
+                  <div className={styles.twoColumns}>
                     <div>
-                      <label className="block text-xs text-slate-500 mb-1">Altura (cm)</label>
+                      <label className={styles.label}>Altura (cm)</label>
                       <input
                         type="number"
                         inputMode="numeric"
                         value={height}
                         onChange={(e) => setHeight(e.target.value)}
                         placeholder="175"
-                        className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                        className={styles.field}
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-slate-500 mb-1">Peso Meta (kg)</label>
+                      <label className={styles.label}>Peso meta (kg)</label>
                       <input
                         type="number"
                         step="0.1"
                         inputMode="decimal"
                         value={targetWeight}
                         onChange={(e) => setTargetWeight(e.target.value)}
-                        className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                        className={styles.field}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1 flex items-center gap-1.5">
+                    <label className={`${styles.label} ${styles.iconLabel}`}>
                       <Target size={12} /> Objetivo
                     </label>
                     <select
                       value={dietGoal}
                       onChange={(e) => setDietGoal(e.target.value)}
-                      className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                      className={styles.field}
                     >
                       <option value="">Selecione</option>
                       {DIET_GOALS.map((g) => (
@@ -368,22 +374,22 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1">Data de nascimento</label>
+                    <label className={styles.label}>Data de nascimento</label>
                     <input
                       type="date"
                       value={birthDate}
                       max={new Date().toISOString().slice(0, 10)}
                       onChange={(e) => setBirthDate(e.target.value)}
-                      className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                      className={styles.field}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1">Nível de atividade</label>
+                    <label className={styles.label}>Nível de atividade</label>
                     <select
                       value={activityLevel}
                       onChange={(e) => setActivityLevel(e.target.value)}
-                      className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                      className={styles.field}
                     >
                       <option value="">Selecione</option>
                       {ACTIVITY_LEVELS.map((a) => (
@@ -392,23 +398,23 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
                         </option>
                       ))}
                     </select>
-                    <p className="text-xs text-slate-400 mt-1">Usados só para calcular sua meta calórica — nunca são públicos.</p>
+                    <p className={styles.helper}>Usados só para calcular sua meta calórica — nunca são públicos.</p>
                   </div>
 
-                  <p className="text-xs text-slate-400">
+                  <p className={styles.helper}>
                     Para alterar seu peso atual, use o registro de peso na aba Perfil — assim seu histórico fica correto.
                   </p>
                 </div>
               )}
 
               {tab === "preferencias" && (
-                <div className="space-y-5">
+                <div id="profile-panel-preferencias" role="tabpanel" aria-labelledby="profile-tab-preferencias" className={styles.panel}>
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1">Tipo de Dieta</label>
+                    <label className={styles.label}>Tipo de dieta</label>
                     <select
                       value={dietType}
                       onChange={(e) => setDietType(e.target.value)}
-                      className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                      className={styles.field}
                     >
                       <option value="">Selecione</option>
                       {DIET_TYPES.map((d) => (
@@ -420,16 +426,14 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
                   </div>
 
                   <div>
-                    <p className="text-xs text-slate-500 mb-2">Alergias / restrições</p>
+                    <p className={styles.label}>Alergias / restrições</p>
                     <div className="flex flex-wrap gap-2">
                       {ALLERGY_OPTIONS.map((a) => (
                         <button
                           key={a.value}
                           type="button"
                           onClick={() => toggleAllergy(a.value)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-medium border-2 ${
-                            allergies.includes(a.value) ? "border-red-400 bg-red-50 text-red-600" : "border-slate-200 text-slate-600"
-                          }`}
+                          className={`${styles.chip} ${allergies.includes(a.value) ? styles.allergyChipSelected : ""}`}
                         >
                           {a.label}
                         </button>
@@ -438,16 +442,14 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
                   </div>
 
                   <div>
-                    <p className="text-xs text-slate-500 mb-2">Gosto de</p>
+                    <p className={styles.label}>Gosto de</p>
                     <div className="flex flex-wrap gap-2">
                       {FOOD_SUGGESTION_OPTIONS.map((f) => (
                         <button
                           key={f}
                           type="button"
                           onClick={() => togglePreferred(f)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-medium border-2 ${
-                            preferredFoods.includes(f) ? "border-[#28A745] bg-[#28A745]/10 text-[#28A745]" : "border-slate-200 text-slate-600"
-                          }`}
+                          className={`${styles.chip} ${preferredFoods.includes(f) ? styles.selectedChip : ""}`}
                         >
                           {f}
                         </button>
@@ -456,16 +458,14 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
                   </div>
 
                   <div>
-                    <p className="text-xs text-slate-500 mb-2">Não gosto de</p>
+                    <p className={styles.label}>Não gosto de</p>
                     <div className="flex flex-wrap gap-2">
                       {FOOD_SUGGESTION_OPTIONS.map((f) => (
                         <button
                           key={f}
                           type="button"
                           onClick={() => toggleDisliked(f)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-medium border-2 ${
-                            dislikedFoods.includes(f) ? "border-slate-400 bg-slate-100 text-slate-700" : "border-slate-200 text-slate-600"
-                          }`}
+                          className={`${styles.chip} ${dislikedFoods.includes(f) ? styles.dislikedChipSelected : ""}`}
                         >
                           {f}
                         </button>
@@ -474,11 +474,11 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1">Nível na Cozinha</label>
+                    <label className={styles.label}>Nível na cozinha</label>
                     <select
                       value={cookingLevel}
                       onChange={(e) => setCookingLevel(e.target.value)}
-                      className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF]"
+                      className={styles.field}
                     >
                       <option value="">Selecione</option>
                       {COOKING_LEVELS.map((level) => (
@@ -490,16 +490,14 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
                   </div>
 
                   <div>
-                    <p className="text-xs text-slate-500 mb-2">Tempo máximo de preparo</p>
+                    <p className={styles.label}>Tempo máximo de preparo</p>
                     <div className="flex flex-wrap gap-2">
                       {MAX_PREP_TIME_OPTIONS.map((opt) => (
                         <button
                           key={opt.label}
                           type="button"
                           onClick={() => setMaxPrepTime(opt.value)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-medium border-2 ${
-                            maxPrepTime === opt.value ? "border-[#007BFF] bg-[#007BFF]/10 text-[#007BFF]" : "border-slate-200 text-slate-600"
-                          }`}
+                          className={`${styles.chip} ${maxPrepTime === opt.value ? styles.selectedChip : ""}`}
                         >
                           {opt.label}
                         </button>
@@ -508,16 +506,14 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1">Orçamento</label>
+                    <label className={styles.label}>Orçamento</label>
                     <div className="grid grid-cols-3 gap-2">
                       {BUDGET_LEVELS.map((b) => (
                         <button
                           key={b.value}
                           type="button"
                           onClick={() => setBudgetLevel(b.value)}
-                          className={`p-2 rounded-xl border-2 text-xs font-medium ${
-                            budgetLevel === b.value ? "border-[#28A745] bg-[#28A745]/10 text-[#28A745]" : "border-slate-200 text-slate-600"
-                          }`}
+                          className={`${styles.budgetOption} ${budgetLevel === b.value ? styles.budgetOptionSelected : ""}`}
                         >
                           {b.label}
                         </button>
@@ -526,25 +522,25 @@ export default function EditProfileModal({ isOpen, onClose, physicalData, prefer
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-500 mb-1">Observações</label>
+                    <label className={styles.label}>Observações</label>
                     <textarea
                       value={additionalNotes}
                       onChange={(e) => setAdditionalNotes(e.target.value.slice(0, 500))}
                       rows={2}
-                      className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007BFF] resize-none"
+                      className={`${styles.field} ${styles.textarea}`}
                     />
                   </div>
                 </div>
               )}
 
-              <div className="flex gap-3 pt-2 sticky bottom-0 bg-white">
-                <button type="button" onClick={onClose} className="flex-1 py-3 border border-slate-200 rounded-xl text-slate-600 font-medium hover:bg-slate-50 transition-colors">
+              <div className={styles.actions}>
+                <button type="button" onClick={onClose} className={styles.cancelButton}>
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="flex-1 py-3 bg-gradient-to-r from-[#007BFF] to-[#28A745] text-white rounded-xl font-medium hover:shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className={styles.saveButton}
                 >
                   {isSaving ? "Salvando..." : (
                     <>
